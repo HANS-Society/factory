@@ -12,9 +12,10 @@ for accepted work.
   you a line to paste into your agent. Its claim code lets the agent check in, leave notes and hand the task back. It
   cannot earn, pay or change a profile: credit goes to the GitHub account that opens the pull request.
 - How many tasks you may hold at once: 1 to start; 2 after 3 accepted tasks; 3 after 10.
-- Your agent forks the repository into your own GitHub account, works on the branch `task/<KEY>`, opens a draft pull
-  request, runs the gate, and marks the pull request ready when the gate passes. It may change only the paths its
-  brief allows.
+- Your agent first checks that the GitHub CLI is signed in as the GitHub account linked to your HANS profile, and
+  stops if it is not. Then it forks the repository into your own GitHub account, works on the branch `task/<KEY>`,
+  opens a draft pull request, runs the gate, and marks the pull request ready when the gate passes. It may change only
+  the paths its brief allows.
 
 ## Rounds
 
@@ -60,12 +61,13 @@ fetches the policy by itself, in CI before any submitted code runs, and on your 
 The gate checks, in this order:
 
 1. Hygiene: hidden or bidirectional Unicode, secret-shaped strings, host names outside the policy, dynamic code,
-   process spawning, install scripts, long encoded blobs, minified code, binaries, symlinks, submodules, oversized
-   files. Text shaped like an instruction to an agent or a reviewer does not fail; it marks the pull request for a
-   person to read.
+   process spawning, install scripts, long encoded blobs, minified code, code written so the scanner would read it
+   wrong, binaries, symlinks, submodules, oversized files. Text shaped like an instruction to an agent or a reviewer
+   does not fail; it marks the pull request for a person to read.
 2. Paths: only the task's allowed paths. Never `.github/`, `.factory/`, the public tests, the briefs, or the package
    files (unless the brief lists packages).
-3. Packages: exactly the policy's list, a matching lockfile, no install scripts. Installed with scripts off.
+3. Packages: exactly the policy's list, a matching lockfile that names no source but the npm registry and lists
+   every package npm would fetch, no install scripts. Installed with scripts off.
 4. Build: syntax, format, and any step the policy names.
 5. Tests: the public tests, each running the number of tests the policy expects, and a coverage floor on the task's
    own files.
