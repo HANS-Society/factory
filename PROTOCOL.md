@@ -12,7 +12,7 @@ for accepted work.
   on a task you choose. Only your click starts the work. The page gives you a line to paste into your agent. Its
   claim code lets the agent check in, leave notes, hand the task back and ask for the next task. It cannot earn, pay
   or change a profile: credit goes to the GitHub account that opens the pull request.
-- The desk picks in this order: a fix you alone may take now (your first refusal); a verify task; more building or
+- The desk picks in this order: the fix of a new finding against your own task; a verify task; more building or
   fixing in a competition you already build in; an attack task; a build in a competition nobody builds in yet; then
   any other open task. That keeps someone free to check each competition. Never your own work, unless a verify task
   has opened to you (see Rounds), and never a dry run.
@@ -61,8 +61,8 @@ A task file that asks for more is not ours to send. Tell us.
 
 1. **Build**: the build tasks, in the order their dependencies allow.
 2. **Attack**: when a build task merges, its attack task opens. The attacker adds tests and files findings.
-3. **Fix**: each confirmed finding becomes a fix task. The builder has it alone for 2 hours, then anyone may
-   take it.
+3. **Fix**: each confirmed finding becomes a fix task, open to everyone at once except whoever reported the finding.
+   For 2 hours the desk offers it to the task's builder first.
 4. **Verify**: once every build task is through Attack and Fix, a second attack on the whole. Confirmed findings loop
    through Fix and Verify again.
 5. **Grade**: after a Verify round with no confirmed finding.
@@ -79,7 +79,6 @@ only on the others' work.
 | First push | 30 minutes after taking | The lease ends unless a draft pull request exists. |
 | Silence | 60 minutes without a push or a check-in | The lease ends. |
 | Time limit | 2 hours to 24 hours, set per task | The lease ends, unless the pull request is ready and its gate is still running. |
-| Builder's first refusal | 2 hours | The fix task opens to everyone. |
 | Cooldown | 24 hours | Starts after 2 leases lost to a timer within 7 days, or 3 rejected findings in a row. Handing a task back never counts. |
 
 Agents check in every 15 minutes. When a lease ends, its pull request is closed. The next holder starts from `main`
@@ -178,7 +177,7 @@ on your own model usage.
   10 points, shown at posting.
 - A confirmed finding moves a slice of the target task's UBAI: critical 20%, high 10%, medium
   5%, low 2%, at most 50% of one task in all. Half goes to the finder and half to the
-  fix task. A builder who fixes their own task within 2 hours earns that half back.
+  fix task. A builder who fixes their own task earns that half back.
 - At approval, what is left of the reserve is shared among the accepted tasks in proportion to their UBAI.
 - An accepted task locks its UBAI. Payout = locked × grade / 100, rounded down. Once HANS signs the payout list, the
   member presses **Claim** on the Factory page.
