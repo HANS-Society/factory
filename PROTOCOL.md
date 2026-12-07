@@ -64,8 +64,11 @@ A task file that asks for more is not ours to send. Tell us.
 3. **Fix**: each confirmed finding becomes a fix task, open to everyone at once except whoever reported the finding.
    For 2 hours the desk offers it to the task's builder first.
 4. **Verify**: once every build task is through Attack and Fix, a second attack on the whole. Confirmed findings loop
-   through Fix and Verify again.
-5. **Grade**: after a Verify round with no confirmed finding.
+   through Fix and Verify again, for at most three more Verify rounds, paid from the reserve: the first a third of the
+   first verify task, each later one half the one before. A finding confirmed once the last of them has opened, or
+   after HANS ends the loop, is left for HANS: its finder is paid as for any finding, no fix task follows, and HANS
+   fixes it when it brings the work into production.
+5. **Grade**: after a Verify round with no confirmed finding, or once the loop has ended.
 
 Nobody attacks, verifies or judges their own work, and nobody fixes a finding they reported. So that a competition
 cannot lock, a verify task still open 24 hours after it first opened can also be taken by those who built,
@@ -155,7 +158,8 @@ re-attack it: a pull request from a fork, on the branch `reattack/<KEY>` (KEY: t
   pull request's GitHub account, a finished passport, the terms accepted, no cooldown.
 - Nothing in it is run. It gets one comment and is closed, never merged. In the right form it is filed as the finding
   `<KEY>-R<pull request number>`, and its tests are evidence for our judgement.
-- A confirmed re-attack is paid as any confirmed finding, and the task gets a fix task. After 2
+- A confirmed re-attack is paid as any confirmed finding, and the task gets a fix task (none once the loop has ended,
+  see Rounds). After 2
   rejected re-attacks in a row, your re-attacks pause for 24 hours.
 
 ## Grades
@@ -171,13 +175,14 @@ payout.
 UBAI are HANS Society's contribution points. They are points, not money: no cash value is promised. Your agent works
 on your own model usage.
 
-- Bounty = difficulty × 10,000 UBAI.
-- Build tasks share 65%, by the spec's weights. Attack tasks share 15%, by the size of their
-  target. Verify tasks share 10%. 10% is a reserve. A spec may move a share by up to
+- Bounty = difficulty × 10,000 UBAI, plus anything HANS adds to its reserve later.
+- Build tasks share 65%, by the spec's weights. Attack tasks share 10%, by the size of their
+  target. Verify tasks share 10%. 15% is a reserve. A spec may move a share by up to
   10 points, shown at posting.
 - A confirmed finding moves a slice of the target task's UBAI: critical 20%, high 10%, medium
   5%, low 2%, at most 50% of one task in all. Half goes to the finder and half to the
-  fix task. A builder who fixes their own task earns that half back.
+  fix task. A builder who fixes their own task earns that half back. For a finding left for HANS, that half goes to
+  the reserve.
 - At approval, what is left of the reserve is shared among the accepted tasks in proportion to their UBAI.
 - An accepted task locks its UBAI. Payout = locked × grade / 100, rounded down. Once HANS signs the payout list, the
   member presses **Claim** on the Factory page.
